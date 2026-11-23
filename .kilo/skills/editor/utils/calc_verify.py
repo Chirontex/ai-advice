@@ -128,7 +128,11 @@ def safe_eval(expr: str, asof: date):
 
 def compare(got, expected, tol):
     if isinstance(expected, str):
-        return str(got) == expected, ""
+        # CLI-ожидание приходит строкой: «910000» должно считаться числом, а не текстом
+        try:
+            expected = float(expected.strip().replace("\u00a0", "").replace(" ", "").replace(",", "."))
+        except ValueError:
+            return str(got) == expected, ""
     exp = float(expected)
     denom = max(abs(exp), 1e-9)
     diff = abs(got - exp)

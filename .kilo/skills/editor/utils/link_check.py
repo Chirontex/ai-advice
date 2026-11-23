@@ -354,8 +354,8 @@ def main():
                 print(f"      ↳ {f['evidence']}")
         print(f"\nСВОДКА: BLOCKER={counts[BLOCKER]} MAJOR={counts[MAJOR]} MINOR={counts[MINOR]} "
               f"INFO={counts['INFO']}")
-        print("Не проверяется: уместность и достаточность ссылок по смыслу — это редактор и "
-              "холодный читатель.")
+        print("Не проверяется: уместность и достаточность ссылок по смыслу — это смысловой "
+              "проход пяти вопросов.")
     return 2 if counts[BLOCKER] else (1 if counts[MAJOR] else 0)
 
 
